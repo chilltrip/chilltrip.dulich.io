@@ -1,0 +1,1320 @@
+/* ===== FONT VÀ MÀU CHỦ ĐẠO ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary: #6E8F7B;
+  --accent: #6E8F7B;
+  --background: #D4F1F4;
+  --card: #ffffff;
+  --text: #333;
+  --button-hover: #557061;
+  --chat-user: #bfe3c8;
+  --dropdown-bg: #5c786a;
+  --dropdown-hover: #4e6a5a;
+  --contact-bg: #e3f2ef;
+  --contact-border: #6E8F7B;
+  --contact-title: #4d6658;
+  --contact-btn: #6E8F7B;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: #779c87; /* tùy màu nền của em */
+}
+
+.logo-img:hover,
+.site-title:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.logo-img {
+  height: 40px; /* hoặc 50 nếu em muốn to hơn */
+  width: auto;
+  border-radius: 8px; /* nếu muốn bo góc nhẹ */
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.logo-img {
+  height: 120px; /* Hoặc 70 nếu gif bé quá */
+  width: auto;
+  object-fit: contain;
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+}
+
+/* ===== RESET & BODY ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body {
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1740&q=80');
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: var(--primary);
+  color: white;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 600;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background-color: #dceae4;
+  padding: 2rem;
+  text-align: center;
+}
+
+.hero h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}
+
+/* ===== GỢI Ý ĐIỂM ĐẾN ===== */
+.places {
+  padding: 2rem 0 1rem 0;
+  overflow-x: auto;
+}
+
+.place-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.place-card {
+  min-width: 250px;
+  background-color: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+}
+
+.place-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.place-card p {
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+.destination-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.destination-card {
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  background-color: white;
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: scale(1.02);
+}
+
+/* ===== FORM ĐẶT PHÒNG ===== */
+.booking {
+  background-color: var(--card);
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.booking h3 {
+  margin-bottom: 1rem;
+}
+
+.booking form label {
+  font-weight: 500;
+}
+
+.booking form input,
+.booking form select {
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.booking form button {
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  background-color: var(--background);
+  color: #666;
+}
+
+/* ===== CHATBOT ===== */
+.chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-family: 'Quicksand', sans-serif;
+}
+
+#chat-toggle {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chat-window {
+  width: 300px;
+  height: 400px;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 12px;
+}
+
+.chat-log {
+  flex: 1;
+  height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+
+.chat-log p {
+  background-color: #f1f1f1;
+  padding: 8px 12px;
+  border-radius: 16px;
+  max-width: 90%;
+}
+
+.chat-log .user {
+  background-color: var(--chat-user);
+  align-self: flex-end;
+}
+
+.chat-input-area input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* ===== SUGGESTIONS ===== */
+.suggestions {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.suggest {
+  background: #e7f3ff;
+  border: none;
+  border-radius: 12px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: var(--primary);
+  padding: 15px 0;
+  text-align: center;
+}
+
+.nav-list {
+  list-style: none;
+  display: inline-flex;
+  gap: 50px;
+}
+
+.nav-list li {
+  position: relative;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  display: block;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--dropdown-bg);
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  display: none;
+  min-width: 140px;
+  z-index: 999;
+}
+
+.dropdown-menu li a {
+  padding: 10px 20px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background-color: var(--dropdown-hover);
+  border-radius: 5px;
+}
+
+.back-home-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: #fff;
+  background-color: var(--accent);
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.back-home-btn:hover {
+  background-color: var(--button-hover);
+}
+
+/* ===== CONTACT ===== */
+.contact-info {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--contact-bg);
+  border: 2px solid var(--contact-border);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  z-index: 999;
+  display: none;
+  text-align: left;
+}
+
+.contact-info h3 {
+  margin-top: 0;
+  color: var(--contact-title);
+}
+
+#close-contact {
+  background-color: var(--contact-btn);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Popup lịch đẹp hơn */
+.swal2-popup {
+  font-family: 'Quicksand', sans-serif;
+  border-radius: 15px;
+}
+
+.swal2-input {
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Lịch Flatpickr */
+.flatpickr-calendar {
+  font-family: 'Quicksand', sans-serif;
+  border-radius: 10px;
+}
+
+/* Animation popup */
+@keyframes popup-show {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.flatpickr-input {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 140px;
+}
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  background: #fff;
+  width: 90%;      /* tăng chiều ngang */
+  max-width: 1200px;/* tăng max ngang */
+  border-radius: 30px;
+  padding: 50px;
+  text-align: center;
+  animation: zoomIn 0.3s ease;
+}
+
+.popup-content img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.popup .close{
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes zoomIn{
+  from{ transform: scale(0.8); opacity: 0;}
+  to{ transform: scale(1); opacity: 1;}
+}
+.more-info{
+  margin-top:15px;
+  font-size:16px;
+  line-height:1.6;
+  text-align:left;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary: #6E8F7B;
+  --accent: #6E8F7B;
+  --background: #D4F1F4;
+  --card: #ffffff;
+  --text: #333;
+  --button-hover: #557061;
+  --chat-user: #bfe3c8;
+  --dropdown-bg: #5c786a;
+  --dropdown-hover: #4e6a5a;
+  --contact-bg: #e3f2ef;
+  --contact-border: #6E8F7B;
+  --contact-title: #4d6658;
+  --contact-btn: #6E8F7B;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background-color: #779c87; /* tùy màu nền của em */
+}
+
+.logo-img:hover,
+.site-title:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.logo-img {
+  height: 40px; /* hoặc 50 nếu em muốn to hơn */
+  width: auto;
+  border-radius: 8px; /* nếu muốn bo góc nhẹ */
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.logo-img {
+  height: 120px; /* Hoặc 70 nếu gif bé quá */
+  width: auto;
+  object-fit: contain;
+  background-color: white;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+}
+
+/* ===== RESET & BODY ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body {
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1740&q=80');
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+main {
+  flex: 1;
+}
+
+/* ===== HEADER ===== */
+header {
+  background-color: var(--primary);
+  color: white;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  display: flex;
+  justify-content: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-list a {
+  color: white;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  transition: background-color 0.3s, transform 0.3s;
+  position: relative;
+}
+
+/* Hiệu ứng khi hover */
+.nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Hiệu ứng khi active (ví dụ đánh dấu đang ở trang đó) */
+.nav-list a.active {
+  background-color: white;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+
+.nav-list a:hover {
+  background-color: var(--dropdown-bg);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--dropdown-bg);
+  list-style: none;
+  min-width: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a {
+  padding: 12px 20px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+  background-color: var(--dropdown-hover);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  color: white;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+/* ===== PLACES SECTION ===== */
+.places {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: var(--card);
+  margin: 20px auto;
+  max-width: 1200px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.places h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 30px;
+}
+
+..place-list {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.place-card {
+  flex: 0 0 280px;
+  min-width: 280px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.place-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.place-card p {
+  padding: 15px;
+  font-size: 1rem;
+  color: var(--text);
+  text-align: left;
+}
+
+/* ===== BOOKING SECTION ===== */
+.booking-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.booking-box {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: auto;
+}
+
+.booking-box h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.booking-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+.booking-input,
+.booking-btn {
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: 'Quicksand', sans-serif;
+  flex: 1 1 200px;
+}
+
+.booking-btn {
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.booking-btn:hover {
+  background-color: var(--button-hover);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer-content p {
+  margin: 5px 0;
+  font-size: 1.2rem; 
+}
+
+/* ===== CHAT BOT ===== */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+
+#chat-toggle img {
+  width: 40px;
+  height: 40px;
+}
+
+#chat-toggle:hover {
+  transform: scale(1.1);
+}
+
+.chat-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 350px;
+  height: 450px;
+  background-color: var(--card);
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.chat-header {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-weight: 600;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.chat-log {
+  flex-grow: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-log::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-log::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+.chat-log::-webkit-scrollbar-track {
+  background-color: #f0f0f0;
+}
+
+.chat-message {
+  padding: 10px 15px;
+  border-radius: 20px;
+  max-width: 80%;
+}
+
+.user-message {
+  background-color: var(--chat-user);
+  color: var(--text);
+  align-self: flex-end;
+}
+
+.bot-message {
+  background-color: #e2e2e2;
+  color: var(--text);
+  align-self: flex-start;
+}
+
+.chat-input-container {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+#chat-input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+#chat-send {
+  padding: 10px 15px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#chat-send:hover {
+  background-color: var(--button-hover);
+}
+
+
+/* New styles for datkhachsan.html */
+
+.hotel-booking-main {
+  padding: 20px;
+}
+
+.hotel-search-results {
+  background-color: var(--card);
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 1200px;
+}
+
+.hotel-search-results h2 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+}
+
+.location-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.location-card {
+  background-color: var(--background);
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  padding: 20px;
+}
+
+.location-card h3 {
+  color: #0A4D68;
+  font-size: 24px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #00A9A5;
+  padding-bottom: 10px;
+}
+
+.hotel-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.hotel-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.hotel-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.hotel-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.hotel-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.hotel-content h4 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #084B8A;
+}
+
+.hotel-content p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.btn-book {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  margin-top: 15px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-book:hover {
+  background-color: var(--button-hover);
+}
+
+@media (max-width: 768px) {
+  .nav-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 30px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 100 Đã tăng kích thước lên 50px */
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.close-btn:hover {
+  color: #c0c0c0;
+}
+.contact-info {
+.back-home-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.back-home-btn:hover {
+  background-color: var(--button-hover);
+}
+/* Custom CSS để tùy chỉnh layout của SweetAlert2 */
+.swal2-container .swal2-actions {
+  flex-direction: column; /* Sắp xếp các nút theo chiều dọc */
+  gap: 10px; /* Thêm khoảng cách giữa các nút */
+}
+
+.swal2-container .swal2-actions button {
+  width: 100%; /* Đảm bảo các nút có cùng chiều rộng */
+}
+/* Tùy chỉnh layout cho các nút trong SweetAlert2 */
+.swal2-actions {
+  flex-direction: column !important; /* Sắp xếp các nút theo chiều dọc */
+  gap: 10px !important; /* Thêm khoảng cách giữa các nút */
+}
+
+/* Đảm bảo các nút có cùng chiều rộng */
+.swal2-actions button {
+  width: 100% !important;
+}
+main {
+    padding: 20px;
+    background-color: var(--background);
+    min-height: 80vh;
+}
+
+.car-options {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.car-options h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 2.2em;
+    font-weight: bold;
+}
+
+.trip-info {
+    font-size: 1.2em;
+    color: var(--text);
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #f0f8ff; /* Màu nền nhẹ nhàng */
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    font-style: italic;
+    text-align: left;
+}
+
+.bus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.bus-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bus-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.bus-image {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.bus-content {
+    flex-grow: 1;
+    padding: 20px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.bus-content h3 {
+    color: var(--primary);
+    font-size: 1.8em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.bus-details p {
+    margin: 8px 0;
+    font-size: 1.1em;
+    color: var(--text);
+}
+
+.bus-details p span {
+    font-weight: 600;
+    color: #555;
+}
+
+.btn-book {
+    align-self: flex-end;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-book:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .car-options {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .car-options h2 {
+        font-size: 1.8em;
+    }
+
+    .trip-info {
+        font-size: 1em;
+    }
+
+    .bus-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .bus-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .bus-content {
+        padding: 15px;
+    }
+
+    .bus-content h3 {
+        font-size: 1.5em;
+    }
+
+    .bus-details {
+        margin-bottom: 15px;
+    }
+
+    .btn-book {
+        align-self: center;
+        width: 100%;
+    }
+}
+.success-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.success-popup .popup-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.success-popup .popup-btn {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background: #2eb872;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lịch sử đặt - ChillTrip</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #E1F4F3;
+      color: #084B8A;
+      padding: 40px;
+    }
+    .history-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .history-box h2 {
+      margin-bottom: 20px;
+      color: #0A4D68;
+    }
+    .info-line {
+      font-size: 16px;
+      margin: 12px 0;
+      color: #333;
+    }
+    .btn-clear {
+      margin-top: 20px;
+      background-color: #C62828;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-clear:hover {
+      background-color: #a91f1f;
+    }
+    .back-home {
+      display: inline-block;
+      margin-top: 25px;
+      background-color: #6E8F7B;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .no-data {
+      font-size: 18px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="history-box">
+    <h2>Lịch Sử Đặt Của Bạn</h2>
+    <div id="historyContent" class="info-line"></div>
+    <button class="btn-clear" onclick="clearHistory()">Xoá lịch sử</button>
+    <br />
+    <a href="index.html" class="back-home">← Quay về trang chủ</a>
+  </div>
+
+  <script>
+    const historyBox = document.getElementById("historyContent");
+    const bookingData = JSON.parse(localStorage.getItem("bookingDetails"));
+
+    if (bookingData) {
+      historyBox.innerHTML = `
+        <div class="info-line"><strong>Họ tên:</strong> ${bookingData.name}</div>
+        <div class="info-line"><strong>Địa điểm:</strong> ${bookingData.location}</div>
+        <div class="info-line"><strong>Xe đã đặt:</strong> ${bookingData.bus || 'Chưa chọn'}</div>
+        <div class="info-line"><strong>Khách sạn:</strong> ${bookingData.hotel || 'Chưa chọn'}</div>
+        <div class="info-line"><strong>Ngày nhận phòng:</strong> ${bookingData.date}</div>
+      `;
+    } else {
+      historyBox.innerHTML = `<p class="no-data">Không có lịch sử đặt nào.</p>`;
+      document.querySelector(".btn-clear").style.display = "none";
+    }
+
+    function clearHistory() {
+      localStorage.removeItem("bookingDetails");
+      location.reload();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt Khách Sạn - ChillTrip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+  <div class="header-left">
+    <img src="Ảnh/Chilltrip1.gif" alt="ChillTrip Logo" class="logo-img" />
+    <span class="site-title">Bạn ơi mình đi đâu thế 🌸</span>
+  </div>
+  <a href="index.html" class="close-btn">&times;</a>
+</header>
+  <main class="hotel-booking-main">
+    <section class="hotel-search-results">
+      <h2>Các Khách Sạn Nổi Bật</h2>
+      <div class="location-list">
+        <div class="location-card">
+          <h3>Đà Lạt</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/dalatmongmo.jpg" alt="Khách Sạn Mộng Mơ Đà Lạt" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Khách Sạn Mộng Mơ Đà Lạt</h4>
+                <p>Giá từ: 1.500.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/dalat.jpg" alt="Đà Lạt Palace Hotel" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Đà Lạt Palace Hotel</h4>
+                <p>Giá từ: 2.800.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/dalat2.jpg" alt="Ana Mandara Villas Đà Lạt" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Ana Mandara Villas</h4>
+                <p>Giá từ: 3.500.000 VNĐ/đêm</p>
+                <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>Hà Nội</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/hanoi1.jpg" alt="Khách Sạn A25" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Khách Sạn A25</h4>
+                <p>Giá từ: 800.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/hanoi2.jpg" alt="InterContinental Hanoi Westlake" class="hotel-image">
+              <div class="hotel-content">
+                <h4>InterContinental Hanoi</h4>
+                <p>Giá từ: 4.000.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/hanoi3.jpg" alt="Lotte Hotel Hanoi" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Lotte Hotel Hanoi</h4>
+                <p>Giá từ: 3.200.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>Hội An</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/hoian1.jpg" alt="Hội An Ancient House Village" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Ancient House Village</h4>
+                <p>Giá từ: 1.200.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/hoian2.jpg" alt="Anantara Hoi An Resort" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Anantara Hoi An Resort</h4>
+                <p>Giá từ: 2.500.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/hoian3.jpg" alt="Boutique Hoi An Resort" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Boutique Hoi An Resort</h4>
+                <p>Giá từ: 1.800.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>Sapa</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/sapa1.jpg" alt="Khách Sạn Pao's Sapa Leisure" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Pao's Sapa Leisure</h4>
+                <p>Giá từ: 2.000.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/sapa2.jpg" alt="KK Sapa Hotel" class="hotel-image">
+              <div class="hotel-content">
+                <h4>KK Sapa Hotel</h4>
+                <p>Giá từ: 1.500.000 VNĐ/đêm</p>
+                <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/sapa3.jpg" alt="Hotel de la Coupole - MGallery" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Hotel de la Coupole</h4>
+                <p>Giá từ: 3.000.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>Vũng Tàu</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/vungtau1.jpg" alt="Pullman Vung Tau" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Pullman Vung Tau</h4>
+                <p>Giá từ: 1.800.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/vungtau2.jpg" alt="Palace Hotel" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Palace Hotel</h4>
+                <p>Giá từ: 1.000.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/vungtau3.jpg" alt="Imperial Hotel" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Imperial Hotel</h4>
+                <p>Giá từ: 2.500.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-card">
+          <h3>Nha Trang</h3>
+          <div class="hotel-list">
+            <div class="hotel-card">
+              <img src="Ảnh/nhatrang1.jpg" alt="Vinpearl Condotel Beachfront Nha Trang" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Vinpearl Condotel</h4>
+                <p>Giá từ: 2.000.000 VNĐ/đêm</p>
+              <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/nhatrag2.jpg" alt="Amiana Resort Nha Trang" class="hotel-image">
+              <div class="hotel-content">
+                <h4>Amiana Resort Nha Trang</h4>
+                <p>Giá từ: 3.500.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+            <div class="hotel-card">
+              <img src="Ảnh/nhatrang3.jpg" alt="The Anam Cam Ranh" class="hotel-image">
+              <div class="hotel-content">
+                <h4>The Anam Cam Ranh</h4>
+                <p>Giá từ: 4.500.000 VNĐ/đêm</p>
+               <button type="button" class="btn-book" onclick="showHotelSuccess()">Đặt ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2024 ChillTrip. All Rights Reserved.</p>
+      <a href="index.html" class="back-home-btn">Trở về trang chính</a>
+      <p>Liên hệ: contact@chilltrip.com</p>
+    </div>
+  </footer>
+
+  <!-- Popup đặt phòng thành công -->
+  <div class="success-popup" id="hotel-success-popup" style="display:none;">
+    <div class="popup-content">
+      <div class="popup-icon">✅</div>
+      <p class="popup-message">Chúc mừng bạn đã đặt thành công!</p>
+      <button onclick="window.location.href='datxe.html'" class="popup-btn">Tiếp tục đặt xe</button>
+      <button onclick="window.location.href='index.html'" class="popup-btn cancel"
+        style="background:#ccc; color:#000; margin-left:10px;">Về trang chủ</button>
+    </div>
+  </div>
+
+  <script>
+    function showHotelSuccess() {
+      document.getElementById("hotel-success-popup").style.display = "flex";
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  function showHotelSuccess() {
+    Swal.fire({
+      icon: 'success',
+      title: 'Đặt khách sạn thành công!',
+      text: 'Cảm ơn bạn đã đặt qua ChillTrip 💕',
+      showCancelButton: true,
+      confirmButtonText: 'Về trang chính',
+      cancelButtonText: 'Tiếp tục khám phá',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = 'index.html';
+      }
+    });
+  }
+</script>
+<script>
+  function showHotelSuccess() {
+    const hotelName = event.target.closest(".hotel-card").querySelector("h4").innerText;
+    const stored = JSON.parse(localStorage.getItem("bookingDetails")) || {};
+    stored.hotel = hotelName; // lưu tên khách sạn
+    localStorage.setItem("bookingDetails", JSON.stringify(stored));
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Đặt khách sạn thành công!',
+      text: `Bạn đã chọn: ${hotelName}`,
+      confirmButtonText: 'Xem lịch sử đặt'
+    }).then(() => {
+      window.location.href = "lichsu.html";
+    });
+  }
+</script>
+</body>
+
+</html>

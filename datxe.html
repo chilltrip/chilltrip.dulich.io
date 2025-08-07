@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chọn chuyến xe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #DFF6F0; /* màu nền pastel xanh nhẹ giống web chính */
+      color: #084B8A;
+    }
+
+    header {
+      background-color: #C6F1E7;
+      padding: 24px;
+      text-align: center;
+      border-bottom: 4px solid #00A9A5;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #0A4D68;
+    }
+
+    .trip-info {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #066775;
+    }
+
+    .bus-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* đúng 1 hàng 3 thẻ */
+      gap: 24px;
+      padding: 30px 40px;
+    }
+
+    .bus-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .bus-card:hover {
+      transform: scale(1.03);
+    }
+
+    .bus-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .bus-content {
+      padding: 16px;
+    }
+
+    .bus-content h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #084B8A;
+    }
+
+    .bus-content p {
+      margin: 5px 0;
+      color: #444;
+    }
+
+    .btn-book {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #00A9A5;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .btn-book:hover {
+      background-color: #066775;
+    }
+
+    @media (max-width: 900px) {
+      .bus-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bus-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Popup */
+.popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  font-size: 18px;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.popup-content button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background-color: #0D9488;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.success-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: popIn 0.3s ease;
+  width: 280px;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.popup-icon {
+  font-size: 36px;
+  color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+.popup-message {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.popup-btn {
+  background-color: #008080;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.popup-btn:hover {
+  background-color: #006666;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+body {
+  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1740&q=80');
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chọn chuyến xe</h1>
+    <div class="trip-info">
+  Điểm đến: <strong id="hien-diem-den">Đang tải...</strong> | Ngày đi: <strong id="hien-ngay-di">Đang tải...</strong>
+</div>
+  </header>
+
+  <section class="bus-list">
+    <div class="bus-card">
+      <img src="Ảnh/phuongtrang.jpg" alt="Phương Trang (Futa Bus Lines)" class="bus-image">
+      <div class="bus-content">
+        <h3>Phương Trang (Futa Bus Lines)</h3>
+        <p>Giờ xuất phát: 22:00</p>
+        <p>Số ghế còn lại: 12</p>
+        <p>334.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+<div class="bus-card">
+      <img src="Ảnh/thanhbuoi.png" alt="Thành Bưởi" class="bus-image">
+      <div class="bus-content">
+        <h3>Thành Bưởi</h3>
+        <p>Giờ xuất phát: 11:30</p>
+        <p>Số ghế còn lại: 36</p>
+        <p>254.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/mailinh.jpg" alt="Mai Linh Express" class="bus-image">
+      <div class="bus-content">
+        <h3>Mai Linh Express</h3>
+        <p>Giờ xuất phát: 9:00</p>
+        <p>Số ghế còn lại: 2</p>
+        <p>550.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/hoanglong.jpg" alt="Hoàng Long" class="bus-image">
+      <div class="bus-content">
+        <h3>Hoàng Long</h3>
+        <p>Giờ xuất phát: 2:00</p>
+        <p>Số ghế còn lại: 18</p>
+        <p>320.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/Kumho Samco Express.jpg" alt="Kumho Samco Express" class="bus-image">
+      <div class="bus-content">
+        <h3>Kumho Samco Express</h3>
+        <p>Giờ xuất phát: 24:00</p>
+        <p>Số ghế còn lại: 8</p>
+        <p>200.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/Nhà xe Hà Lan.jpg" alt="Nhà xe Hà Lan" class="bus-image">
+      <div class="bus-content">
+        <h3>Nhà xe Hà Lan</h3>
+        <p>Giờ xuất phát: 5:00</p>
+        <p>Số ghế còn lại: 7</p>
+        <p>480.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/Xe-Sapa-Express-Bus.jpg" alt="Sapa Express" class="bus-image">
+      <div class="bus-content">
+        <h3>Sapa Express</h3>
+        <p>Giờ xuất phát: 10:00</p>
+        <p>Số ghế còn lại:9</p>
+        <p>250.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/Đại Việt (Hải Phòng).jpeg" alt="Đại Việt (Hải Phòng)" class="bus-image">
+      <div class="bus-content">
+        <h3>Đại Việt (Hải Phòng)</h3>
+        <p>Giờ xuất phát: 07:00</p>
+        <p>Số ghế còn lại: 3</p>
+        <p>225.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+
+    <div class="bus-card">
+      <img src="Ảnh/Xe Limousine.jpg" alt="Xe Limousine" class="bus-image">
+      <div class="bus-content">
+        <h3>Xe Limousine</h3>
+        <p>Giờ xuất phát: 14:30</p>
+        <p>Số ghế còn lại: 8</p>
+        <p>600.000đ</p>
+        <a href="#" class="btn-book">Đặt vé</a>
+      </div>
+    </div>
+  </section>
+
+<!-- Popup đặt vé thành công -->
+<div class="success-popup" id="success-popup" style="display: none;">
+  <div class="popup-content">
+    <div class="popup-icon">✅</div>
+    <p class="popup-message">Đặt vé thành công!</p>
+    <!-- nút tiếp tục đặt khách sạn -->
+    <button onclick="window.location.href='datkhachsan.html'" class="popup-btn">Đặt khách sạn</button>
+    <!-- nút hủy quay về trang chính -->
+    <button onclick="window.location.href='index.html'" class="popup-btn" style="background:#ccc; color:#000; margin-left:10px">Hủy</button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Lấy thông tin đã lưu từ localStorage (nếu có)
+    const stored = JSON.parse(localStorage.getItem("bookingDetails")) || {};
+
+    // Hiển thị thông tin điểm đến và ngày
+    document.getElementById("hien-diem-den").textContent = stored.location || "Chưa rõ";
+    document.getElementById("hien-ngay-di").textContent = stored.date || "Chưa rõ";
+
+    // Bắt sự kiện click nút Đặt vé
+    document.querySelectorAll(".btn-book").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const busName = this.closest(".bus-card").querySelector("h3").innerText;
+        stored.bus = busName; // lưu tên xe
+        localStorage.setItem("bookingDetails", JSON.stringify(stored));
+
+        // Hiện popup đặt vé thành công
+        document.getElementById("success-popup").style.display = "flex";
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

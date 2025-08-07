@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Đăng ký</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #D4F1F4;
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .register-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    .register-box h2 {
+      margin-bottom: 20px;
+      color: #6E8F7B;
+    }
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+    button {
+      background: #6E8F7B;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      color: #6E8F7B;
+      text-decoration: none;
+    }
+    .back-home-btn {
+      color: #fff;
+      background-color: #6E8F7B;
+      padding: 8px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    body {
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1740&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <div class="register-box">
+    <h2>Đăng ký</h2>
+    <input type="text" placeholder="Tên đăng nhập" /><br />
+    <input type="email" placeholder="Email" /><br />
+    <input type="password" placeholder="Mật khẩu" /><br />
+    <input type="password" placeholder="Xác nhận mật khẩu" /><br />
+    <button>Đăng ký</button>
+    <a href="login.html">Đã có tài khoản</a>
+    <p style="text-align: center; margin-top: 10px;">
+      <a href="index.html" class="back-home-btn">← Quay về Trang chủ</a>  
+    </p>
+  </div>
+  <script>
+  document.querySelector("button").addEventListener("click", function () {
+    const username = document.querySelectorAll("input")[0].value.trim();
+    const email = document.querySelectorAll("input")[1].value.trim();
+    const password = document.querySelectorAll("input")[2].value.trim();
+    const confirm = document.querySelectorAll("input")[3].value.trim();
+
+    if (!username || !email || !password || !confirm) {
+      Swal.fire({
+  icon: 'warning',
+  title: 'Thiếu thông tin',
+  text: 'Vui lòng điền đầy đủ thông tin.'
+});
+      return;
+    }
+
+    if (password !== confirm) {
+      alert("Mật khẩu xác nhận không khớp.");
+      return;
+    }
+
+    const user = { username, email, password };
+    localStorage.setItem("userInfo", JSON.stringify(user));
+
+    Swal.fire({
+  icon: 'success',
+  title: 'Đăng ký thành công!',
+  text: 'Bạn có thể đăng nhập ngay bây giờ!',
+  confirmButtonText: 'Đăng nhập'
+}).then(() => {
+  window.location.href = "login.html";
+});
+  });
+</script>
+</body>
+</html>

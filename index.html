@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChillTrip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img src="Ảnh/Chilltrip1.gif" alt="ChillTrip Logo" class="logo-img" />
+        <span class="site-title">Bạn ơi mình đi đâu thế 🌸</span>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-list">
+  <li class="dropdown">
+    <a href="#">Trang chủ</a>
+    <ul class="dropdown-menu">
+      <li><a href="login.html">Đăng nhập</a></li>
+      <li><a href="register.html">Đăng ký</a></li>
+    </ul>
+  </li>
+  <li><a href="#diem-den">Điểm Nổi Bật</a></li>
+  <li><a href="datphong.html">Đặt Điểm Đến</a></li>
+  <li><a href="datkhachsan.html">Đặt Khách Sạn</a></li>
+  <li><a href="lichsu.html">Lịch sử đặt</a></li> <!-- MỤC MỚI -->
+  <li><a href="#lien-he" id="contact-link">Liên hệ</a></li>
+</ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Khám phá những điểm đến tuyệt vời cùng nhau nha!</h2>
+    </section>
+
+    <section id="diem-den" class="places">
+      <h3>Gợi ý điểm đến</h3>
+      <div class="place-list">
+        <div class="place-card">
+          <img src="Ảnh/sapa.jpg" alt="Sapa">
+          <p>Vùng núi mờ sương với cảnh sắc hùng vĩ và văn hoá bản địa độc đáo.</p>
+        </div>
+        <div class="place-card">
+          <img src="Ảnh/hoian.jpg" alt="Hội An">
+          <p>Phố cổ lung linh đèn lồng, yên bình và đầy sắc màu văn hoá.</p>
+        </div>
+        <div class="place-card">
+          <img src="Ảnh/dalat.jpg" alt="Đà Lạt mộng mơ">
+          <p>Đà Lạt mộng mơ, khí hậu tuyệt vời, nhiều homestay xinh xắn.</p>
+        </div>
+        <div class="place-card">
+          <img src="Ảnh/vungtau.jpg" alt="Vũng Tàu">
+          <p>Vũng Tàu biển xanh, hải sản tươi ngon, thích hợp nghỉ dưỡng cuối tuần.</p>
+        </div>
+        <div class="place-card">
+          <img src="Ảnh/dangang.jpg" alt="Đà Nẵng">
+          <p>Đà Nẵng năng động, cầu Rồng ấn tượng, gần Hội An cổ kính.</p>
+        </div>
+        <div class="place-card">
+          <img src="Ảnh/phanthiet.jpg" alt="Phan Thiết">
+          <p>Phan Thiết yên bình, đồi cát bay nổi tiếng, nhiều resort ven biển.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dat-phong" class="booking">
+      <h3>Đặt phòng ngay</h3>
+      <form id="booking-form">
+        <label>Họ tên:</label><br />
+        <input type="text" id="name" placeholder="Nhập họ tên của bạn" required /><br /><br />
+
+        <label>Email:</label><br />
+        <input type="email" id="email" placeholder="example@email.com" required /><br /><br />
+
+        <label>Địa điểm muốn đặt:</label><br />
+        <input type="text" id="location" placeholder="Ví dụ: Đà Lạt, Đà Nẵng..." required /><br /><br />
+
+        <label>Ngày nhận phòng:</label><br />
+        <input type="date" id="date" required /><br /><br />
+
+        <button type="submit">Gửi yêu cầu</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="lien-he">
+    <p>&copy; 2025 ChillTrip</p>
+  </footer>
+
+  <div class="chatbot">
+    <button id="chat-toggle">💬 Chat tư vấn</button>
+    <div class="chat-window" style="display: none;">
+      <div class="chat-log" id="chat-log"></div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." />
+      </div>
+    </div>
+  </div>
+
+  <div id="contact-info" class="contact-info">
+    <h3>Thông tin liên hệ:</h3>
+    <p><strong>📧 Email:</strong> hieuthao4589@gmail.com</p>
+    <p><strong>☎️ SĐT:</strong> 0865727717</p>
+    <p><strong>📍Địa chỉ:</strong> 15/1 an phú đông 25</p>
+    <button id="close-contact">Đóng</button>
+  </div>
+
+  <script>
+  document.getElementById("booking-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const location = document.getElementById("location").value; // Lấy địa điểm
+    const date = document.getElementById("date").value;       // Lấy ngày
+
+    // Tạo một đối tượng chứa tất cả thông tin
+    const bookingInfo = {
+      name: name,
+      email: email,
+      location: location,
+      date: date
+    };
+
+    // Lưu đối tượng bookingInfo vào Local Storage dưới dạng chuỗi JSON
+    localStorage.setItem('bookingDetails', JSON.stringify(bookingInfo));
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Đặt phòng thành công!',
+      text: `Cảm ơn bạn ${name} đã đặt phòng. Thông tin chi tiết sẽ được gửi đến email: ${email}`,
+      confirmButtonText: 'Đặt vé xe tiếp'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        // Chuyển hướng sang trang đặt xe
+        window.location.href = "datxe.html";
+      }
+    });
+    this.reset();
+  });
+</script>
+
+  <script>
+  // Mở bảng liên hệ khi bấm vào "Liên hệ"
+  document.getElementById("contact-link").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.getElementById("contact-info").style.display = "block";
+  });
+
+  // Đóng bảng liên hệ khi bấm nút Đóng
+  document.getElementById("close-contact").addEventListener("click", function () {
+    document.getElementById("contact-info").style.display = "none";
+  });
+</script>
+
+<script>
+// Khi bấm vào ảnh điểm đến thì tự điền vào form đặt phòng
+document.querySelectorAll(".place-card").forEach(card => {
+  card.addEventListener("click", function () {
+    const location = card.querySelector("img").alt;
+    document.getElementById("location").value = location;
+  });
+})
+</script>
+
+<script>
+  const toggleBtn = document.getElementById("chat-toggle");
+  const chatWindow = document.querySelector(".chat-window");
+  const chatLog = document.getElementById("chat-log");
+  const chatInput = document.getElementById("chat-input");
+
+  toggleBtn.addEventListener("click", () => {
+    chatWindow.style.display = chatWindow.style.display === "none" ? "block" : "none";
+    if (chatLog.innerHTML.trim() === "") {
+      addBotMsg("🌸 Xin chào! Mình là trợ lý Athu. Bạn cần tư vấn gì về chuyến đi?");
+    }
+  });
+
+  chatInput.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+      const input = chatInput.value.trim();
+      if (!input) return;
+
+      addUserMsg(input);
+      chatInput.value = "";
+      setTimeout(() => replyToUser(input), 500);
+    }
+  });
+
+  function addUserMsg(text) {
+    chatLog.innerHTML += `<p class="user">Bạn: ${text}</p>`;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function addBotMsg(text) {
+    chatLog.innerHTML += `<p>${text}</p>`;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function replyToUser(input) {
+    const lower = input.toLowerCase();
+    if (lower.includes("giá vé") && lower.includes("đà lạt")) {
+      addBotMsg("🎫 Vé đi Đà Lạt hiện từ 250.000đ - 350.000đ tuỳ hãng xe nhé bạn.");
+    } else if (lower.includes("đặt phòng")) {
+      addBotMsg("🌸 Bạn ơi, mình đã có form đặt phòng riêng rồi đó! Bạn kéo lên trên và điền vào nha, cần gì thì nhắn mình tiếp nè 🥰");
+    } else if (lower.includes("vũng tàu") && lower.includes("gì chơi")) {
+      addBotMsg("🏖 Ở Vũng Tàu có Bãi Sau, Hải đăng, Tượng Chúa, và nhiều món hải sản ngon lắm luôn 🍤🦑.");
+    } else if (lower.includes("phan thiết")) {
+      addBotMsg("🏜 Phan Thiết nổi tiếng với Mũi Né, Đồi Cát Bay, suối Tiên và các resort view biển xinh xẻo nha 🌴.");
+    } else {
+      addBotMsg("🤔 Mình chưa hiểu rõ lắm... Bạn thử hỏi lại cụ thể hơn được không ạ?");
+    }
+  }
+</script>
+<div id="placePopup" class="popup">
+  <div class="popup-content">
+    <span class="close">&times;</span>
+    <img id="popup-img">
+    <h2 id="popup-title"></h2>
+    <p id="popup-desc"></p>
+    <div id="popup-more" class="more-info"></div>
+  </div>
+</div>
+
+<script>
+const popup = document.getElementById('placePopup');
+const popupImg = document.getElementById('popup-img');
+const popupTitle = document.getElementById('popup-title');
+const popupDesc = document.getElementById('popup-desc');
+const popupMore = document.getElementById('popup-more');
+const closeBtn = document.querySelector('.popup .close');
+
+document.querySelectorAll('.place-card').forEach(card =>{
+    card.addEventListener('click', ()=>{
+        popupImg.src = card.querySelector('img').src;
+        popupTitle.innerText = card.querySelector('img').alt;
+        popupDesc.innerText = card.querySelector('p').innerText;
+
+        const place = card.querySelector('img').alt;
+        let more = "";
+        switch (place) {
+  case "Sapa":
+    more = `
+      Sa Pa – thị trấn vùng cao nằm ở độ cao 1.600m thuộc tỉnh Lào Cai, là “nơi gặp gỡ đất trời”.<br>
+      <strong>Địa điểm nổi bật:</strong> Fansipan, bản Cát Cát, núi Hàm Rồng, đèo Ô Quy Hồ, thung lũng Mường Hoa.<br>
+      <strong>Trải nghiệm:</strong> săn mây, trekking bản làng, homestay phong cách H’Mông.<br>
+      <strong>Ẩm thực:</strong> thắng cố, lẩu cá hồi, lợn cắp nách, thịt trâu gác bếp.<br>
+      Thời điểm đẹp nhất từ tháng 9–11 (mùa vàng) và tháng 12–2 (mùa tuyết).
+    `; break;
+  case "Hội An":
+    more = `
+      Hội An là phố cổ ven sông Hoài, thuộc tỉnh Quảng Nam – được UNESCO công nhận là Di sản Văn hóa Thế giới.<br>
+      <strong>Địa điểm nổi bật:</strong> Chùa Cầu, phố đèn lồng, làng gốm Thanh Hà, làng rau Trà Quế.<br>
+      <strong>Trải nghiệm:</strong> thả hoa đăng, may áo dài lấy liền, dạo phố đêm.<br>
+      <strong>Ẩm thực:</strong> cao lầu, mì Quảng, cơm gà, bánh mì Phượng.<br>
+      Thích hợp du lịch nghỉ dưỡng, trải nghiệm văn hóa và chụp ảnh vintage.
+    `; break;
+    case "Đà Lạt mộng mơ":
+    more = `
+      Đà Lạt – thành phố ngàn hoa, khí hậu se lạnh quanh năm – điểm đến lãng mạn bậc nhất Việt Nam.<br>
+      <strong>Địa điểm nổi bật:</strong> Langbiang, hồ Xuân Hương, Thung lũng Tình yêu, đồi chè Cầu Đất.<br>
+      <strong>Trải nghiệm:</strong> săn mây đồi Thiên Phúc Đức, hái dâu, cafe view rừng.<br>
+      <strong>Ẩm thực:</strong> bánh tráng nướng, lẩu gà lá é, sữa đậu nành nóng.<br>
+      Tháng 10–12 là mùa dã quỳ, mai anh đào cực đẹp bạn không nên bỏ lỡ!
+    `; break;
+  case "Vũng Tàu":
+    more = `
+      Thành phố biển Vũng Tàu cách TP.HCM ~100km, phù hợp nghỉ dưỡng cuối tuần.<br>
+      <strong>Địa điểm nổi bật:</strong> Bãi Sau, Bãi Trước, tượng Chúa Kitô, Hải đăng, Hòn Bà.<br>
+      <strong>Trải nghiệm:</strong> tắm biển, ngắm hoàng hôn, xe điện quanh biển.<br>
+      <strong>Ẩm thực:</strong> hải sản, bánh khọt, lẩu cá đuối, kem Alibaba.<br>
+      Khí hậu nắng ấm quanh năm – nên đi từ tháng 3–9 là đẹp nhất.
+    `; break;
+  case "Đà Nẵng":
+    more = `
+      Đà Nẵng – thành phố đáng sống, kết nối giữa Huế, Hội An và Mỹ Sơn.<br>
+      <strong>Địa điểm nổi bật:</strong> Cầu Rồng, Bà Nà Hills, bán đảo Sơn Trà, biển Mỹ Khê.<br>
+      <strong>Trải nghiệm:</strong> ngắm cầu Rồng phun lửa, du thuyền sông Hàn, đi SunWorld.<br>
+      <strong>Ẩm thực:</strong> mì Quảng, bún mắm, bánh tráng cuốn thịt heo, hải sản tươi sống.<br>
+      Du lịch đẹp nhất từ tháng 3–8 với nắng vàng biển xanh long lanh.
+    `; break;
+  case "Phan Thiết":
+    more = `
+      Phan Thiết (Bình Thuận) – thiên đường biển và cát của miền Nam Trung Bộ.<br>
+      <strong>Địa điểm nổi bật:</strong> Mũi Né, Đồi cát bay, Hòn Rơm, Hải đăng Kê Gà.<br>
+      <strong>Trải nghiệm:</strong> trượt cát, jeep tour sa mạc, lướt ván buồm.<br>
+      <strong>Ẩm thực:</strong> bánh căn, bánh quai vạc, gỏi cá mai, lẩu thả.<br>
+      Thời gian đẹp để đi biển là từ tháng 3–5 và 9–12 hàng năm.
+    `; break;
+          default:
+            more = "";
+        }
+        popupMore.innerHTML = more;
+        popup.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', ()=>{
+  popup.style.display = 'none';
+});
+</script>
+</body>
+</html>
